@@ -11,6 +11,19 @@ const nextConfig = {
       },
     },
   },
+  async headers() {
+    return [
+      {
+        source: '/(.*)',
+        headers: [
+          {
+            key: 'Content-Security-Policy',
+            value: "frame-ancestors 'self' https://lms.mansdait.web.id;",
+          },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
